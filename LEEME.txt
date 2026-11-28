@@ -1,0 +1,7 @@
+TramaViva - paquete web
+
+1. Sube TODOS estos archivos a un repositorio de GitHub (por ejemplo: tramaviva).
+2. En GitHub: Settings > Pages > Source: rama main, carpeta /root > Save.
+3. Tu app quedara en: https://TU-USUARIO.github.io/tramaviva/
+4. La ayuda de IA se activa cuando pongas la URL de tu funcion de Firebase en la variable AI_URL dentro de index.html.
+5. El boton 'Simular pago' es solo de prueba; se reemplaza por pagos reales mas adelante.

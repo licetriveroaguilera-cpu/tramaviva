@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>TramaViva</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8a3ffc"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#8a3ffc;--ac2:#f1e6ff;--bd:#e5ddd2;--er:#c0392b;--ok:#1e8e5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141c;--card:#221e2a;--tx:#f0ebf5;--mu:#a69cb3;--ac:#b98bff;--ac2:#33264a;--bd:#352f42;--er:#ff7b6b;--ok:#5fd39c}}
+:root[data-theme="dark"]{--bg:#17141c;--card:#221e2a;--tx:#f0ebf5;--mu:#a69cb3;--ac:#b98bff;--ac2:#33264a;--bd:#352f42;--er:#ff7b6b;--ok:#5fd39c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:640px;margin:0 auto}
+header{padding:16px 16px 4px}h1{font-size:22px;margin:0}header p{margin:2px 0 0;color:var(--mu);font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;font-size:14px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:4px 16px 40px}section{display:none}section.on{display:block}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:110px;resize:vertical}
+.b{background:var(--ac);color:#fff;border:0;padding:11px 16px;border-radius:10px;font:inherit;font-weight:600;margin-top:12px}
+.b.s{background:var(--ac2);color:var(--ac)}.b:disabled{opacity:.45}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw label{margin:0;cursor:pointer}
+.sw input{display:none}.sw span{display:block;width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--bd)}
+.sw input:checked+span{border-color:var(--ac)}
+.msg{font-size:14px;margin-top:8px}.er{color:var(--er)}.ok{color:var(--ok)}.mu{color:var(--mu);font-size:14px}
+.row{display:flex;gap:12px;align-items:center}.pv{width:110px;flex:none}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:8px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+ul.ls{padding-left:18px;margin:6px 0}.lock{opacity:.55}
+</style></head><body>
+<header><h1>TramaViva</h1><p>Escribe, crea y publica tus historias</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="t-idea"><div class="c">
+<b>Borrador de la idea</b><p class="mu">Antes del guion debes declarar la idea central y el tipo de contenido.</p>
+<label>Título</label><input type="text" id="ti">
+<label>Formato</label><select id="gf"><option>Película</option><option>Serie</option><option>Novela</option><option>Dibujos animados</option><option>Anime</option></select>
+<label>Idea central</label><textarea id="tx" placeholder="¿De qué trata tu historia? (mínimo 40 caracteres)"></textarea>
+<label>Contenido que aparecerá (obligatorio declararlo)</label><div id="fl"></div>
+<button class="b" id="sd">Guardar borrador</button><div class="msg" id="sm"></div></div></section>
+
+<section id="t-per"><div class="c"><b>Nuevo personaje</b>
+<div class="row"><svg class="pv" id="pv" viewBox="0 0 100 130"></svg><div style="flex:1"><label>Nombre</label><input type="text" id="pn"></div></div>
+<div class="g2"><div><label>Rol</label><select id="o_rol"></select></div><div><label>Edad</label><select id="o_ed"></select></div><div><label>Complexión</label><select id="o_cu"></select></div><div><label>Peinado</label><select id="o_pe"></select></div><div><label>Expresión</label><select id="o_ex"></select></div></div><label>Estilo</label><select id="ps"><option>Persona con IA</option><option>Anime</option><option>Dibujo animado</option><option>Muñeco</option></select>
+<label>Color de piel</label><div class="sw" id="sk"></div>
+<label>Color de pelo</label><div class="sw" id="hr"></div>
+<label>Color de ojos</label><div class="sw" id="ey"></div><label>Ropa</label><select id="cl"></select><label>Color de la ropa</label><div class="sw" id="cc"></div><label>Accesorio</label><select id="o_ac"></select><label>Personalidad</label><input type="text" id="pr" placeholder="Valiente, bromista, celosa...">
+<button class="b" id="pa">Añadir personaje</button> <button class="b s" id="rd">Aleatorio</button><div class="msg" id="pm"></div></div>
+<div id="pl"></div></section>
+
+<section id="t-gui"><div id="gl"></div></section>
+
+<section id="t-cur"><div class="c"><b>Curso de escritor, producción y guion</b>
+<ul class="ls"><li>1. Cómo nace una idea y su premisa</li><li>2. Estructura en tres actos</li><li>3. Personajes con deseo y conflicto</li><li>4. Escribir escenas y diálogos</li><li>5. Cómo limpiar errores y detalles</li><li>6. De la página al video: producción</li></ul>
+<p>Precio: <b>2000 CUP</b> en Cuba · <b>30 USD/EUR</b> desde el extranjero.</p>
+<button class="b" id="py">Simular pago (solo prueba)</button><div class="msg" id="pym"></div></div></section>
+
+<section id="t-arc"><div id="ar"></div></section>
+<p class="mu" style="text-align:center"><a href="privacidad.html" style="color:var(--ac)">Privacidad</a> · <a href="terminos.html" style="color:var(--ac)">Términos</a></p></main>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={idea:{title:"",gf:"Película",text:"",fl:[]},chars:[],sc:{a1:"",a2:"",a3:""},paid:false,files:[]};
+try{const r=localStorage.getItem("eh");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("eh",JSON.stringify(S))}catch(e){}};
+const TABS=[["idea","Borrador"],["per","Personajes"],["gui","Guion"],["cur","Curso"],["arc","Mis archivos"]];
+const FL=["Sexo","Violencia","Agresión","Lenguaje fuerte","Drogas","Ninguno de los anteriores"];
+const SK=["#fde7d3","#f6d0b0","#e8b88a","#d39a6a","#b97a4c","#9a5f38","#7a4528","#5a3220","#3f2417","#2b1810"];
+const HR=["#0d0d0d","#2b1b12","#5a3a22","#8b4a22","#b5302a","#e6c06a","#f5e9b8","#9a9a9a","#ffffff","#2f6bff","#ff6fb1","#2fbf71","#9b5cf6"];
+const CL={Modernas:["Casual","Deportiva","Traje formal","Vestido","Uniforme"],Antiguas:["Toga romana","Medieval","Victoriana","Años 20","Samurái","Vaquero"]};
+const CC={Casual:"#3b7dd8",Deportiva:"#e67e22","Traje formal":"#2c3e50",Vestido:"#d63384",Uniforme:"#16a085","Toga romana":"#f3ead3",Medieval:"#7d5a3a",Victoriana:"#7a2e5a","Años 20":"#c9a227",Samurái:"#b02a2a",Vaquero:"#a0693a"};
+let cur="idea";
+$("#nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("#nav").onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
+function go(t){cur=t;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id=="t-"+t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="gui")gui();if(t=="arc")arc();if(t=="per")plist();if(t=="cur")pay()}
+// Borrador
+$("#fl").innerHTML=FL.map(f=>`<label class="chk"><input type="checkbox" value="${f}"> ${f}</label>`).join("");
+$("#ti").value=S.idea.title;$("#gf").value=S.idea.gf;$("#tx").value=S.idea.text;
+document.querySelectorAll("#fl input").forEach(i=>i.checked=S.idea.fl.includes(i.value));
+$("#sd").onclick=()=>{const fl=[...document.querySelectorAll("#fl input:checked")].map(i=>i.value),m=$("#sm");
+if(!$("#ti").value.trim()||$("#tx").value.trim().length<40){m.className="msg er";m.textContent="Escribe un título y una idea central de al menos 40 caracteres.";return}
+if(!fl.length){m.className="msg er";m.textContent="Declara el contenido de tu historia (o marca “Ninguno”).";return}
+S.idea={title:$("#ti").value.trim(),gf:$("#gf").value,text:$("#tx").value.trim(),fl};save();m.className="msg ok";m.textContent="Borrador guardado. Ya puedes escribir el guion."};
+// Personajes
+let sk=SK[2],hr=HR[2];const EY=["#3b2a1c","#6b4423","#2f6bff","#2fbf71","#7d7d7d","#8e44ad","#d4a017"],CCOL=["#3b7dd8","#e74c3c","#2ecc71","#f1c40f","#8e44ad","#2c3e50","#ecf0f1","#e67e22","#d63384","#16a085"],OP={rol:["Protagonista","Antagonista","Secundario","Mentor","Aliado"],ed:["Niño/a","Adolescente","Joven","Adulto","Mayor"],cu:["Delgado/a","Medio","Robusto/a"],pe:["Corto","Largo","Afro","Coleta","Con flequillo","Calvo"],ex:["Feliz","Serio","Triste","Enojado","Sorprendido"],ac:["Ninguno","Lentes","Sombrero","Barba","Bigote","Pendientes"]},DT={"Traje formal":'<path d="M40 88l10 16 10-16z" fill="#fff"/><path d="M48 92h4l2 20h-8z" fill="#c0392b"/>',Uniforme:'<path d="M38 88l12 10 12-10" stroke="#fff" stroke-width="3" fill="none"/>',Deportiva:'<path d="M40 90v40M60 90v40" stroke="#fff" stroke-width="3"/>',"Toga romana":'<path d="M30 130L62 90" stroke="#c9a227" stroke-width="5"/>',Medieval:'<rect x="22" y="108" width="56" height="5" fill="#3b2a1c"/>',Victoriana:'<path d="M36 90q14 10 28 0" stroke="#fff" stroke-width="4" fill="none"/>',"Años 20":'<path d="M38 92q12 12 24 0M42 98q8 8 16 0" stroke="#fff" stroke-width="2" fill="none"/>',Samurái:'<path d="M36 88l14 16 14-16M50 104v26" stroke="#111" stroke-width="3" fill="none"/>',Vaquero:'<path d="M40 88l10 20 10-20" fill="#6b4a2b"/>',Vestido:'<path d="M20 130Q50 100 80 130z" fill="rgba(255,255,255,.25)"/>'},AC={Lentes:()=>'<g fill="none" stroke="#222" stroke-width="1.8"><circle cx="41" cy="45" r="7"/><circle cx="59" cy="45" r="7"/><path d="M48 45h4"/></g>',Sombrero:()=>'<ellipse cx="50" cy="26" rx="34" ry="6" fill="#6b4a2b"/><path d="M32 26q0-22 18-22t18 22z" fill="#6b4a2b"/>',Barba:h=>`<path d="M26 50q0 28 24 28t24-28q-8 14-24 14t-24-14z" fill="${h}"/>`,Bigote:h=>`<path d="M38 55q6-5 12 0q6-5 12 0q-6 4-12 1q-6 3-12-1z" fill="${h}"/>`,Pendientes:()=>'<circle cx="24" cy="54" r="2.5" fill="#f1c40f"/><circle cx="76" cy="54" r="2.5" fill="#f1c40f"/>'};
+$("#sk").innerHTML=SK.map((c,i)=>`<label><input type="radio" name="sk" value="${c}" ${i==2?"checked":""}><span style="background:${c}"></span></label>`).join("");
+$("#hr").innerHTML=HR.map((c,i)=>`<label><input type="radio" name="hr" value="${c}" ${i==2?"checked":""}><span style="background:${c}"></span></label>`).join("");
+$("#cl").innerHTML=Object.entries(CL).map(([g,a])=>`<optgroup label="${g}">${a.map(x=>`<option>${x}</option>`).join("")}</optgroup>`).join("");
+$("#ey").innerHTML=EY.map((c,i)=>`<label><input type="radio" name="ey" value="${c}" ${i==1?"checked":""}><span style="background:${c}"></span></label>`).join("");
+$("#cc").innerHTML=CCOL.map((c,i)=>`<label><input type="radio" name="cc" value="${c}" ${i==0?"checked":""}><span style="background:${c}"></span></label>`).join("");
+Object.entries(OP).forEach(([k,a])=>$("#o_"+k).innerHTML=a.map(x=>`<option>${x}</option>`).join(""));
+const rv=n=>document.querySelector(`[name=${n}]:checked`).value,form=()=>({st:$("#ps").value,rol:$("#o_rol").value,ed:$("#o_ed").value,cu:$("#o_cu").value,pe:$("#o_pe").value,ex:$("#o_ex").value,ac:$("#o_ac").value,cl:$("#cl").value,sk:rv("sk"),hr:rv("hr"),ey:rv("ey"),cc:rv("cc"),pr:$("#pr").value.trim()});
+$("#rd").onclick=()=>{document.querySelectorAll("#t-per select").forEach(x=>x.selectedIndex=Math.random()*x.options.length|0);["sk","hr","ey","cc"].forEach(n=>{const a=document.querySelectorAll(`[name=${n}]`);a[Math.random()*a.length|0].checked=true});pv()};
+const av=c=>{const s=c.sk||SK[2],h=c.hr||HR[2],e=c.ey||EY[1],k=c.cc||CC[c.cl]||"#888",st=c.st||"",ex=c.ex||"Feliz",pe=c.pe||"Corto",w={"Delgado/a":24,"Robusto/a":40}[c.cu]||32,r=c.ed=="Niño/a"?24:26,ol=st=="Dibujo animado"?' stroke="#222" stroke-width="2.5"':"";
+const eye=x=>st=="Anime"?`<ellipse cx="${x}" cy="45" rx="5" ry="7" fill="#fff"/><ellipse cx="${x}" cy="46" rx="3.6" ry="5.4" fill="${e}"/><circle cx="${x+1.5}" cy="43.5" r="1.6" fill="#fff"/>`:st=="Muñeco"?`<circle cx="${x}" cy="45" r="4.5" fill="#1b1b1b"/><path d="M${x-2} 43l4 4m0-4l-4 4" stroke="#fff" stroke-width="1"/>`:st=="Dibujo animado"?`<ellipse cx="${x}" cy="44" rx="5" ry="6" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="${x}" cy="45" r="2.6" fill="${e}"/>`:`<ellipse cx="${x}" cy="45" rx="3.8" ry="2.6" fill="#fff"/><circle cx="${x}" cy="45" r="2" fill="${e}"/>`;
+const BR={Feliz:["M36 36q5-3 10 0","M54 36q5-3 10 0"],Serio:["M36 37h10","M54 37h10"],Triste:["M36 38l10-3","M54 35l10 3"],Enojado:["M36 35l10 3","M54 38l10-3"],Sorprendido:["M36 33q5-3 10 0","M54 33q5-3 10 0"]}[ex],MO={Feliz:"M41 56q9 8 18 0",Serio:"M43 58h14",Triste:"M42 60q8-6 16 0",Enojado:"M42 60q8-5 16 0",Sorprendido:"<ellipse cx='50' cy='59' rx='4' ry='5' fill='#7a2a2a'/>"}[ex];
+let o="";
+if(pe=="Largo")o+=`<rect x="22" y="30" width="56" height="62" rx="20" fill="${h}"/>`;
+if(pe=="Afro")o+=`<circle cx="50" cy="34" r="34" fill="${h}"/>`;
+if(pe=="Coleta")o+=`<circle cx="77" cy="52" r="9" fill="${h}"/>`;
+o+=`<path d="M${50-w} 130Q${50-w} 88 50 88Q${50+w} 88 ${50+w} 130z" fill="${k}"${ol}/><rect x="44" y="64" width="12" height="26" fill="${s}"/>${DT[c.cl]||""}<ellipse cx="50" cy="42" rx="${r}" ry="${r+2}" fill="${s}"${ol}/>`;
+if(pe!="Calvo")o+=`<path d="M22 40a28 28 0 0 1 56 0c-8-10-18-14-28-14s-20 4-28 14z" fill="${h}"/>`;
+if(pe=="Con flequillo")o+=`<path d="M24 38q26 14 52 0q-4-16-26-16t-26 16z" fill="${h}"/>`;
+o+=eye(41)+eye(59)+`<g stroke="#3a2a20" stroke-width="2" fill="none" stroke-linecap="round">${BR.map(d=>`<path d="${d}"/>`).join("")}</g>`+(MO[0]=="<"?MO:`<path d="${MO}" stroke="#7a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+if(st&&st!="Persona con IA")o+='<circle cx="34" cy="54" r="4" fill="#ff7a8a" opacity=".35"/><circle cx="66" cy="54" r="4" fill="#ff7a8a" opacity=".35"/>';
+if(c.ed=="Mayor")o+='<path d="M38 50q-3 4 0 8M62 50q3 4 0 8" stroke="#0004" fill="none"/>';
+return o+(AC[c.ac]?AC[c.ac](h):"")};
+const av0=(s,h,c)=>`<circle cx="50" cy="42" r="26" fill="${s}"/><path d="M22 40a28 28 0 0 1 56 0c-8-10-18-14-28-14s-20 4-28 14z" fill="${h}"/><circle cx="41" cy="44" r="3" fill="#222"/><circle cx="59" cy="44" r="3" fill="#222"/><path d="M42 56q8 6 16 0" stroke="#222" stroke-width="2" fill="none"/><path d="M18 130c0-28 14-44 32-44s32 16 32 44z" fill="${CC[c]||"#888"}"/>`;
+function pv(){sk=document.querySelector("[name=sk]:checked").value;hr=document.querySelector("[name=hr]:checked").value;$("#pv").innerHTML=av(form())}
+document.querySelectorAll("#t-per input,#t-per select").forEach(i=>i.onchange=pv);pv();
+$("#pa").onclick=()=>{const n=$("#pn").value.trim(),m=$("#pm");if(!n){m.className="msg er";m.textContent="Ponle un nombre al personaje.";return}
+S.chars.push({...form(),n,g:""});save();$("#pn").value="";m.className="msg ok";m.textContent="Personaje añadido.";plist()};
+function plist(){$("#pl").innerHTML=S.chars.map((c,i)=>`<div class="c"><div class="row"><svg class="pv" viewBox="0 0 100 130">${av(c)}</svg><div><b>${esc(c.n)}</b><div class="mu">${esc([c.rol,c.ed,c.st,c.cl].filter(Boolean).join(" · "))}</div><div class="mu">${esc(c.pr||"")}</div></div></div><label>Guion de ${esc(c.n)}</label><textarea data-i="${i}" placeholder="Pasado, deseo, conflicto, frases típicas...">${esc(c.g)}</textarea><button class="b s" data-ai="${i}">Guion con IA</button> <button class="b s" data-d="${i}">Eliminar</button></div>`).join("")||'<p class="mu">Aún no hay personajes.</p>'}
+$("#pl").oninput=e=>{if(e.target.dataset.i!==undefined){S.chars[e.target.dataset.i].g=e.target.value;save()}};
+$("#pl").onclick=e=>{if(e.target.dataset.d!==undefined){S.chars.splice(e.target.dataset.d,1);save();plist()}};
+// Guion
+function gui(){const ok=S.idea.title&&S.idea.text.length>=40&&S.idea.fl.length;
+if(!ok){$("#gl").innerHTML='<div class="c"><b>Guion bloqueado</b><p class="mu">Primero completa y guarda el borrador de la idea.</p></div>';return}
+$("#gl").innerHTML=`<div class="c"><b>${esc(S.idea.title)}</b> <span class="tag">${esc(S.idea.gf)}</span>${S.idea.fl.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}
+<label>Acto 1 · Planteamiento (presenta mundo, personajes y problema)</label><textarea id="a1">${esc(S.sc.a1)}</textarea>
+<label>Acto 2 · Nudo (obstáculos y giros)</label><textarea id="a2">${esc(S.sc.a2)}</textarea>
+<label>Acto 3 · Desenlace (clímax y cierre)</label><textarea id="a3">${esc(S.sc.a3)}</textarea>
+<button class="b" id="rv">Corregir errores con IA</button> <button class="b s" id="un" style="display:none">Deshacer</button> <button class="b s" id="gs">Guardar en mis archivos</button> <button class="b s" id="pb">Publicar</button>
+<div class="msg" id="gm"></div><ul class="ls" id="rl"></ul></div><div class="c"><b>Asistente de IA</b><p class="mu">Elige el acto y la ayuda que necesitas.</p><div class="g2"><div><label>Acto</label><select id="ia"><option value="a1">Acto 1</option><option value="a2">Acto 2</option><option value="a3">Acto 3</option></select></div><div><label>Ayuda</label><select id="ih"><option value="cont">Continuar el texto</option><option value="corr">Corregir y mejorar</option><option value="idea">Ideas de giros</option><option value="esc">Escribir el acto desde la idea</option></select></div></div><button class="b" id="ig">Pedir ayuda</button> <button class="b s" id="iu" style="display:none">Usar este texto</button><div class="msg" id="im"></div><div id="io" style="white-space:pre-wrap;margin-top:8px"></div></div><div class="c" id="sp" style="display:none"><b>Publicar en redes</b><p class="mu">La IA crea el texto de tu publicación; luego lo compartes en Instagram o Facebook.</p><label>Tipo</label><select id="st"><option>Reel o historia (texto corto)</option><option>Publicación con descripción larga</option></select><button class="b" id="sg">Crear texto con IA</button><textarea id="sx" placeholder="Aquí aparecerá el texto para tu publicación"></textarea><button class="b s" id="scp">Copiar texto</button> <button class="b s" id="ssh">Compartir</button> <a class="b s" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram</a> <a class="b s" style="display:inline-block;text-decoration:none" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a><div class="msg" id="sm2"></div></div>`;
+["a1","a2","a3"].forEach(k=>$("#"+k).oninput=e=>{S.sc[k]=e.target.value;save()});
+$("#ig").onclick=ask;$("#iu").onclick=useIt;$("#sg").onclick=mkPost;$("#scp").onclick=cpPost;$("#ssh").onclick=shPost;$("#rv").onclick=fixAll;$("#un").onclick=()=>{if(!bk)return;S.sc={...bk};save();["a1","a2","a3"].forEach(k=>$("#"+k).value=S.sc[k]);$("#un").style.display="none";$("#gm").className="msg ok";$("#gm").textContent="Cambios deshechos."};const rv0=()=>{const L=[];for(const [k,n] of [["a1","Acto 1"],["a2","Acto 2"],["a3","Acto 3"]]){const t=S.sc[k];if(!t.trim()){L.push(n+": está vacío.");continue}
+if(/ {2,}/.test(t))L.push(n+": hay espacios dobles.");
+const r=t.match(/\b(\p{L}+)\s+\1\b/iu);if(r)L.push(n+": palabra repetida “"+r[0]+"”.");
+if(/[.!?]\s+\p{Ll}/u.test(t))L.push(n+": hay una frase que empieza con minúscula.");
+if(!/[.!?…"”]\s*$/.test(t.trim()))L.push(n+": termina sin punto final.");
+if(t.split(/[.!?]/).some(s=>s.trim().split(/\s+/).length>40))L.push(n+": hay una frase de más de 40 palabras; divídela.")}
+$("#rl").innerHTML=(L.length?L:["Sin errores básicos detectados."]).map(x=>`<li>${esc(x)}</li>`).join("")};
+$("#gs").onclick=()=>{S.files.push({t:S.idea.title,gf:S.idea.gf,fl:S.idea.fl,sc:{...S.sc},ch:S.chars.map(c=>c.n),d:new Date().toLocaleDateString("es")});save();$("#gm").className="msg ok";$("#gm").textContent="Guardado en tus archivos."};
+$("#pb").onclick=()=>{const m=$("#gm");if(!S.paid){m.className="msg er";m.textContent="Para publicar debes pagar el curso. Tu historia sigue guardada en tus archivos.";return}$("#sp").style.display="";$("#sp").scrollIntoView({behavior:"smooth"});m.className="msg ok";m.textContent="Elige cómo compartir tu historia."}}
+// IA
+let smp=null,last="";
+const AI_URL=""; // pega aquí la URL de tu función de Firebase cuando la tengas
+async function getS(){if(!AI_URL)return null;if(!smp)smp=async p=>{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})});if(!r.ok)throw new Error("ia");return await r.json()};return smp}
+async function ask(){const m=$("#im"),o=$("#io"),k=$("#ia").value,h=$("#ih").value;
+if(!await getS()){m.className="msg er";m.textContent="La ayuda de IA todavía no está activada en esta versión.";return}
+const cs=S.chars.map(c=>`${c.n} (${[c.rol,c.ed,c.cl].filter(Boolean).join(", ")}${c.pr?"; "+c.pr:""})${c.g?": "+c.g:""}`).join("\n")||"sin personajes";
+const N={a1:"Acto 1 (planteamiento)",a2:"Acto 2 (nudo)",a3:"Acto 3 (desenlace)"},T={cont:"Continúa el texto del acto con 1 o 2 párrafos en el mismo tono.",corr:"Corrige ortografía, gramática y repeticiones y mejora la claridad. Devuelve solo el texto corregido, sin comentarios.",idea:"Propón 5 giros argumentales originales y breves para este acto, en lista numerada.",esc:"Escribe este acto completo (3 a 5 párrafos) a partir de la idea central y los personajes."}[h];
+const p=`Eres un coach de guion en español. Historia: “${S.idea.title}” (${S.idea.gf}). Idea central: ${S.idea.text}. Contenido declarado: ${S.idea.fl.join(", ")}. Personajes: ${cs}. Acto actual: ${N[k]}. Texto actual: ${S.sc[k]||"(vacío)"}. Tarea: ${T} Responde solo en español. Si el contenido declarado incluye sexo o violencia, manéjalo sin escenas sexuales explícitas ni detalle gráfico extremo, y nunca con menores.`;
+m.className="msg mu";m.textContent="Pensando...";$("#ig").disabled=true;$("#iu").style.display="none";
+try{const r=await smp(p,{cache:false,onText:({text})=>{o.textContent=text}});last=r.text;o.textContent=last;m.textContent="";$("#iu").style.display=h=="idea"?"none":""}
+catch(e){m.className="msg er";m.textContent=e&&e.code=="rate_limited"?"Demasiadas peticiones, espera un momento.":e&&e.code=="not_granted"?"Necesitas permitir la ayuda de IA para usarla.":"No se pudo obtener ayuda de IA."}
+$("#ig").disabled=false}
+async function mkPost(){const m=$("#sm2"),long=$("#st").selectedIndex==1;
+if(!await getS()){m.className="msg er";m.textContent="La ayuda de IA todavía no está activada en esta versión.";return}
+m.className="msg mu";m.textContent="Creando texto...";$("#sg").disabled=true;
+try{const r=await smp(`Escribe en español un texto para ${long?"una publicación de Instagram o Facebook con descripción de 80 a 120 palabras":"un reel o historia de Instagram o Facebook, de 25 a 40 palabras, con gancho al inicio"}. Es para promocionar: ${S.idea.gf.toLowerCase()} titulada “${S.idea.title}”. Idea: ${S.idea.text}. No reveles el final y no incluyas contenido sexual explícito ni violencia gráfica. Cierra con una invitación a verla y 5 hashtags. Devuelve solo el texto.`,{cache:false});$("#sx").value=r.text;m.className="msg ok";m.textContent="Revisa y edita el texto antes de publicar."}
+catch(e){m.className="msg er";m.textContent="No se pudo crear el texto. Intenta de nuevo."}
+$("#sg").disabled=false}
+async function cpPost(){const t=$("#sx").value,m=$("#sm2");if(!t.trim()){m.className="msg er";m.textContent="Primero crea o escribe el texto.";return}
+try{await navigator.clipboard.writeText(t);m.className="msg ok";m.textContent="Texto copiado. Pégalo en Instagram o Facebook."}catch(e){$("#sx").select();m.className="msg mu";m.textContent="Selecciona el texto y cópialo manualmente."}}
+async function shPost(){const t=$("#sx").value,m=$("#sm2");if(!t.trim()){m.className="msg er";m.textContent="Primero crea o escribe el texto.";return}
+try{await navigator.share({title:S.idea.title,text:t})}catch(e){if(!e||e.name!="AbortError")cpPost()}}
+let bk=null;
+async function fixAll(){const m=$("#gm"),L=$("#rl");
+if(!(S.sc.a1.trim()||S.sc.a2.trim()||S.sc.a3.trim())){m.className="msg er";m.textContent="Escribe algo en el guion primero.";return}
+if(!await getS()){rv0();return}
+m.className="msg mu";m.textContent="La IA está corrigiendo tu guion...";L.innerHTML="";$("#rv").disabled=true;
+try{const p=`Eres editora de guiones en español. Corrige ortografía, gramática, puntuación, repeticiones, frases confusas y errores de continuidad o de lógica en los tres actos. Respeta la voz, la historia y el contenido de la autora; no añadas escenas nuevas. Responde SOLO con JSON válido: {"a1":"texto corregido","a2":"texto corregido","a3":"texto corregido","cambios":["cada cambio importante explicado en una frase corta"]}. Si un acto está vacío, devuélvelo vacío. Contexto: historia “${S.idea.title}”, idea: ${S.idea.text}. Acto 1: ${S.sc.a1}\nActo 2: ${S.sc.a2}\nActo 3: ${S.sc.a3}`;
+const t=(await smp(p,{cache:false})).text.replace(/```json|```/g,"").trim(),r=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+bk={...S.sc};["a1","a2","a3"].forEach(k=>{if(typeof r[k]=="string"){S.sc[k]=r[k];$("#"+k).value=r[k]}});save();
+m.className="msg ok";m.textContent="Listo: la IA corrigió tu guion. Puedes deshacer si no te gusta.";
+L.innerHTML=(Array.isArray(r.cambios)&&r.cambios.length?r.cambios:["Sin errores que corregir."]).map(x=>`<li>${esc(x)}</li>`).join("");$("#un").style.display=""}
+catch(e){m.className="msg er";m.textContent=e&&e.code=="not_granted"?"Necesitas permitir la ayuda de IA.":"No se pudo corregir con IA. Intenta de nuevo."}
+$("#rv").disabled=false}
+function useIt(){const k=$("#ia").value,h=$("#ih").value;S.sc[k]=h=="cont"?(S.sc[k]+"\n\n"+last).trim():last;save();$("#"+k).value=S.sc[k];$("#im").className="msg ok";$("#im").textContent="Texto aplicado al acto."}
+$("#pl").addEventListener("click",async e=>{const i=e.target.dataset.ai;if(i===undefined)return;const c=S.chars[i],b=e.target;
+if(!await getS()){$("#pm").className="msg er";$("#pm").textContent="La ayuda de IA todavía no está activada en esta versión.";return}
+b.disabled=true;b.textContent="Pensando...";
+try{const r=await smp(`Escribe en español un guion breve del personaje (pasado, deseo, miedo, conflicto y 3 frases típicas), máximo 120 palabras. Historia: ${S.idea.title||"sin título"}. Idea: ${S.idea.text||"sin definir"}. Personaje: ${c.n}, ${[c.rol,c.ed,c.st,c.cl].filter(Boolean).join(", ")}${c.pr?"; personalidad: "+c.pr:""}.`,{cache:false});c.g=(c.g?c.g+"\n\n":"")+r.text;save();plist()}catch(x){b.disabled=false;b.textContent="Guion con IA"}});
+// Curso
+function pay(){$("#py").disabled=S.paid;$("#pym").className="msg ok";$("#pym").textContent=S.paid?"Curso pagado: puedes publicar.":""}
+$("#py").onclick=()=>{S.paid=true;save();pay()};
+// Archivos
+function arc(){$("#ar").innerHTML=S.files.map((f,i)=>`<div class="c"><b>${esc(f.t)}</b> <span class="tag">${esc(f.gf)}</span><div class="mu">${esc(f.d)} · Personajes: ${esc(f.ch.join(", ")||"ninguno")}</div><p>${esc((f.sc.a1+" "+f.sc.a2+" "+f.sc.a3).trim().slice(0,160)||"Sin guion aún.")}</p><button class="b s" data-x="${i}">Eliminar</button></div>`).join("")||'<p class="mu">Aún no has guardado historias.</p>'}
+$("#ar").onclick=e=>{if(e.target.dataset.x!==undefined){S.files.splice(e.target.dataset.x,1);save();arc()}};
+go("idea");
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
